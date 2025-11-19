@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teste</title>
+    <title>Botão Animado</title>
+    <style>
+        /* Centraliza o botão na página para melhor visualização */
+        body {
+            display: flex;
+            flex-direction: column; /* Alinha itens verticalmente */
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh; /* Garante que a página tenha no mínimo a altura da tela */
+            background: radial-gradient(circle, #050A1A, #000000); /* Fundo preto meio azulado */
+
+            margin: 0;
+            gap: 30px; /* Aumentado para mais espaço entre os elementos */
+        }
+
+        /* Estilos do Título Animado */
+        .server-status-title {
+            color: #e74c3c; /* Vermelho */
+            font-family: sans-serif;
+            font-size: 28px;
+            text-align: center;
+            text-shadow: 0 0 8px #e74c3c, 0 0 15px #e74c3c;
+            animation: pulse-red 1.5s infinite ease-in-out;
+        }
+
+        /* Estilos da Barra de Pesquisa */
+        .search-container {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end; /* Alinha o conteúdo à direita */
+            background-color: #2a2a2a; /* Fundo escuro para a barra */
+            border-radius: 25px; /* Cantos bem arredondados */
+            padding: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            width: 50px; /* Largura inicial, apenas para o botão */
+            transition: width 0.4s ease-in-out; /* Animação da largura */
+        }
+
+        /* Expande a barra quando o input dentro dela está focado */
+        .search-container:focus-within {
+            width: 300px;
+        }
+
+        .search-input {
+            border: none;
+            outline: none;
+            width: 0; /* Largura inicial do input */
+            padding: 0; /* Sem padding inicial */
+            font-size: 16px;
+            background-color: transparent;
+            color: #f0f0f0; /* Cor do texto clara */
+            transition: width 0.4s ease-in-out, padding 0.4s ease-in-out; /* Animação do input */
+        }
+
+        .search-input::placeholder {
+            color: #888; /* Cor do placeholder */
+        }
+
+        /* Expande o input quando a barra está focada */
+        .search-container:focus-within .search-input {
+            width: 100%;
+            padding: 10px 15px;
+        }
+
+        .search-button {
+            border: none;
+            background-color: #3498db;
+            color: white;
+            border-radius: 50%; /* Deixa o botão perfeitamente redondo */
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .search-button:hover {
+            box-shadow: 0 0 8px #3498db; /* Efeito de brilho no botão de busca */
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px; /* Adiciona um espaço de 15px entre os botões */
+        }
+
+        .animated-button {
+            padding: 15px 30px;
+            border: none;
+            font-family: sans-serif;
+            font-size: 18px;
+            color: #3498db; /* Cor do texto azul */
+            background-color: #2a2a2a; /* Fundo escuro para melhor visibilidade */
+            border: 2px solid #3498db; /* Borda azul */
+            border-radius: 25px; /* Bordas mais arredondadas */
+            box-shadow: 0 0 5px #3498db, 0 0 10px #3498db inset; /* Brilho externo e interno */
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s ease-in-out;
+        }
+
+        .animated-button:hover {
+            color: white; /* Texto branco ao passar o mouse */
+            box-shadow: 0 0 20px #3498db; /* Intensifica o brilho */
+        }
+
+        .animated-button:active {
+            background-color: #3498db; /* Preenche o botão ao clicar */
+            color: white;
+        }
+
+        /* Modificador para Botão Verde */
+        .animated-button.btn-green {
+            color: #2ecc71;
+            border-color: #2ecc71;
+            box-shadow: 0 0 5px #2ecc71, 0 0 10px #2ecc71 inset;
+        }
+
+        .animated-button.btn-green:hover {
+            box-shadow: 0 0 20px #2ecc71;
+        }
+
+        .animated-button.btn-green:active {
+            background-color: #2ecc71;
+        }
+
+        /* Modificador para Botão Vermelho */
+        .animated-button.btn-red {
+            color: #e74c3c;
+            border-color: #e74c3c;
+            box-shadow: 0 0 5px #e74c3c, 0 0 10px #e74c3c inset;
+        }
+
+        .animated-button.btn-red:hover {
+            box-shadow: 0 0 20px #e74c3c;
+        }
+
+        .animated-button.btn-red:active {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        /* Estilos da Lista de Participantes */
+        .participants-container {
+            width: 300px;
+            background-color: #2a2a2a;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        .participants-title {
+            color: #f0f0f0;
+            font-family: sans-serif;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .participants-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 190px; /* Altura máxima antes de a rolagem aparecer */
+            overflow-y: auto; /* Adiciona a barra de rolagem vertical quando necessário */
+            padding-right: 5px; /* Espaço para a barra de rolagem não sobrepor o texto */
+        }
+
+        /* Estilização da Barra de Rolagem (para navegadores WebKit como Chrome/Safari) */
+        .participants-list::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .participants-list::-webkit-scrollbar-track {
+            background: #2a2a2a; /* Cor do trilho da barra */
+            border-radius: 4px;
+        }
+
+        .participants-list::-webkit-scrollbar-thumb {
+            background-color: #555; /* Cor da barra de rolagem */
+            border-radius: 4px;
+        }
+
+        .participant-item {
+            background-color: #3c3c3c;
+            color: #e0e0e0;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: sans-serif;
+            flex-shrink: 0; /* Impede que os itens encolham */
+        }
+
+        /* Estilos da Lista de Não Cadastrados */
+        .unregistered-container {
+            width: 300px;
+            background-color: #2a2a2a;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 0 8px rgba(243, 156, 18, 0.3); /* Sombra âmbar */
+            border: 1px solid #f39c12;
+        }
+
+        .unregistered-title {
+            color: #f39c12; /* Cor âmbar */
+            font-family: sans-serif;
+            margin-top: 0;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 20px;
+        }
+
+        .unregistered-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .unregistered-item {
+            background-color: #3c3c3c;
+            color: #e0e0e0;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-family: sans-serif;
+            opacity: 0; /* Começa invisível para a animação */
+            animation: fade-in-up 0.5s ease forwards;
+        }
+
+        /* Atraso na animação para cada item */
+        .unregistered-item:nth-child(1) { animation-delay: 0.2s; }
+        .unregistered-item:nth-child(2) { animation-delay: 0.4s; }
+        .unregistered-item:nth-child(3) { animation-delay: 0.6s; }
+        .unregistered-item:nth-child(4) { animation-delay: 0.8s; }
+        .unregistered-item:nth-child(5) { animation-delay: 1.0s; }
+
+        /* Estilos da Notificação */
+        .notification {
+            background-color: #3498db;
+            color: white;
+            padding: 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            font-family: sans-serif;
+            font-size: 16px;
+            position: fixed; /* Posição fixa relativa à janela do navegador */
+            top: 20px;
+            right: 20px; /* Posição final na tela */
+            width: 250px;
+            transform: translateX(120%); /* Começa fora da tela (100% da largura + 20% de margem) */
+            opacity: 0; /* Começa invisível */
+            /* A animação foi movida para a classe .show para ser ativada com JS */
+            visibility: hidden; /* Esconde o elemento completamente */
+        }
+
+        .notification.show {
+            animation: slide-in-out 5s ease-in-out forwards;
+            visibility: visible; /* Torna o elemento visível para a animação */
+        }
+
+        /* Modificador para Notificação de Erro */
+        .notification.error {
+            background-color: #e74c3c; /* Cor vermelha para erro */
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Classe para a animação de tremer */
+        .notification.shake {
+            /* Usa uma animação de 3 segundos que inclui o tremor */
+            animation: shake-slide-out 3s ease-in-out forwards;
+            visibility: visible; /* Torna o elemento visível para a animação */
+        }
+
+        /* Ajusta a posição da segunda notificação para ficar abaixo da primeira */
+        #error-notification {
+            top: 90px; /* Posição vertical ajustada (20px do topo + altura da primeira notificação + espaçamento) */
+        }
+
+        /* Animação Keyframes */
+        @keyframes slide-in-out {
+            /* Entra na tela */
+            10%, 90% {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            /* Sai da tela */
+            100% {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+        }
+
+        /* Nova Animação com Tremor */
+        @keyframes shake-slide-out {
+            0% { transform: translateX(120%); opacity: 0; }
+            10% { transform: translateX(0); opacity: 1; }
+
+            /* Efeito de tremor */
+            15%, 25%, 35%, 45%, 55% { transform: translateX(-6px); }
+            20%, 30%, 40%, 50%, 60% { transform: translateX(6px); }
+
+            /* Volta ao normal e permanece na tela */
+            65%, 90% { transform: translateX(0); opacity: 1; }
+
+            100% { transform: translateX(120%); opacity: 0; }
+        }
+
+        /* Animação para a lista de não cadastrados */
+        @keyframes fade-in-up {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse-red {
+            0% {
+                transform: scale(1);
+                text-shadow: 0 0 8px #e74c3c, 0 0 15px #e74c3c;
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 15px #ff5252, 0 0 25px #ff5252;
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 0 0 8px #e74c3c, 0 0 15px #e74c3c;
+            }
+        }
+
+        /* Estilos do Modal de Banimento */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7); /* Fundo escuro semi-transparente */
+            display: none; /* Começa escondido */
+            justify-content: center;
+            align-items: center;
+            z-index: 1000; /* Garante que fique sobre todos os outros elementos */
+        }
+
+        .modal-content {
+            background-color: #2a2a2a;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            border: 1px solid #444;
+            transform: scale(0.9);
+            opacity: 0;
+            transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-title {
+            color: #f0f0f0;
+            font-family: sans-serif;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .modal-field-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .modal-label {
+            display: block;
+            color: #ccc;
+            font-family: sans-serif;
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        #ban-duration {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background-color: #3c3c3c;
+            color: #e0e0e0;
+            font-family: sans-serif;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        #ban-reason {
+            width: 100%;
+            height: 100px;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #555;
+            background-color: #3c3c3c;
+            color: #e0e0e0;
+            font-family: sans-serif;
+            font-size: 16px;
+            resize: vertical; /* Permite redimensionar apenas verticalmente */
+        }
+
+        .modal-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+    </style>
+</head>
+<body>
+    
+    <h1 class="server-status-title">Servidor Desligado até 20h</h1>
+    <div class="notification" id="info-notification">
+        Servidor Desligado!
+    </div>
+    <div class="notification error" id="error-notification">
+        <span>&#9888;</span> Servidor Desligado!
+    </div>
+    <div class="search-container">
+        <input type="text" class="search-input" placeholder="Pesquisar...">
+        <button class="search-button">🔍</button>
+    </div>
+    <div class="button-container">
+        <button class="animated-button" id="show-notification-btn">Participar</button>
+        <button class="animated-button" id="show-error-btn">Deixar de lado</button>
+        <button class="animated-button btn-green">Ajuda Support</button>
+        <button class="animated-button btn-red" id="ban-user-btn">Banir Pessoa</button>
+    </div>
+    <div class="participants-container">
+        <h3 class="participants-title">Participantes</h3>
+        <ul class="participants-list">
+            <li class="participant-item">Quezia M</li>
+            <li class="participant-item">Lucas</li>
+            <li class="participant-item">Ariel</li>
+            <li class="participant-item">Janifer</li>
+
+        </ul>
+    </div>
+    <div class="unregistered-container">
+        <h3 class="unregistered-title">Não participantes</h3>
+            <li class="unregistered-item">Nenhum ainda</li>
+        </ul>
+    </div>
+
+    <!-- Modal de Banimento -->
+    <div class="modal-overlay" id="ban-modal">
+        <div class="modal-content">
+            <h3 class="modal-title">Motivo do Banimento</h3>
+            <div class="modal-field-group">
+                <label for="ban-duration" class="modal-label">Duração do Banimento:</label>
+                <select id="ban-duration">
+                    <option value="permanent">Pra sempre</option>
+                    <option value="24h">24 horas</option>
+                    <option value="21d">21 dias</option>
+                    <option value="50d">50 dias</option>
+                </select>
+            </div>
+            <textarea id="ban-reason" placeholder="Digite o motivo aqui..."></textarea>
+            <div class="modal-buttons">
+                <button class="animated-button btn-red" id="confirm-ban-btn">Confirmar Banimento</button>
+                <button class="animated-button" id="cancel-ban-btn">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const notificationBtn = document.getElementById('show-notification-btn');
+        const errorBtn = document.getElementById('show-error-btn');
+
+        const infoNotification = document.getElementById('info-notification');
+        const errorNotification = document.getElementById('error-notification');
+        const banBtn = document.getElementById('ban-user-btn');
+        const banModal = document.getElementById('ban-modal');
+        const cancelBanBtn = document.getElementById('cancel-ban-btn');
+        const confirmBanBtn = document.getElementById('confirm-ban-btn');
+        const banDurationSelect = document.getElementById('ban-duration');
+
+        notificationBtn.addEventListener('click', () => {
+            // Adiciona a classe 'show' para iniciar a animação
+            infoNotification.classList.add('show');
+
+            // Remove a classe 'show' quando a animação terminar
+            // Isso permite que a notificação seja acionada novamente
+            infoNotification.addEventListener('animationend', () => {
+                infoNotification.classList.remove('show');
+            }, { once: true }); // { once: true } garante que o evento seja ouvido apenas uma vez
+        });
+
+        errorBtn.addEventListener('click', () => {
+            // Adiciona a classe 'show' para iniciar a animação de erro
+            errorNotification.classList.add('shake');
+
+            // Remove a classe 'show' quando a animação terminar
+            errorNotification.addEventListener('animationend', () => {
+                errorNotification.classList.remove('shake');
+            }, { once: true }); // { once: true } garante que o evento seja ouvido apenas uma vez
+        });
+
+        // Abrir o modal de banimento
+        banBtn.addEventListener('click', () => {
+            banModal.style.display = 'flex';
+            setTimeout(() => banModal.classList.add('show'), 10); // Pequeno delay para a transição funcionar
+        });
+
+        // Função para fechar o modal
+        const closeModal = () => {
+            banModal.classList.remove('show');
+            // Espera a transição de fechamento terminar para esconder o elemento
+            banModal.addEventListener('transitionend', () => {
+                banModal.style.display = 'none';
+            }, { once: true });
+        };
+
+        // Fechar o modal ao clicar em Cancelar ou no fundo
+        cancelBanBtn.addEventListener('click', closeModal);
+        banModal.addEventListener('click', (event) => {
+            if (event.target === banModal) { // Fecha apenas se clicar no fundo, não no conteúdo
+                closeModal();
+            }
+        });
+
+        // Ação ao confirmar o banimento
+        confirmBanBtn.addEventListener('click', () => {
+            const reason = document.getElementById('ban-reason').value;
+            const duration = banDurationSelect.value;
+
+            console.log(`Banimento confirmado. Duração: ${duration}, Motivo: ${reason}`);
+
+            // Fecha o modal
+            closeModal();
+
+            // Altera o texto e exibe a notificação de erro
+            const errorIcon = errorNotification.querySelector('span');
+            errorNotification.innerHTML = ''; // Limpa o conteúdo
+            if (errorIcon) errorNotification.appendChild(errorIcon); // Adiciona o ícone de volta
+            errorNotification.append(' Servidor OFF'); // Adiciona o novo texto
+
+            errorNotification.classList.add('shake');
+            errorNotification.addEventListener('animationend', () => {
+                errorNotification.classList.remove('shake');
+            }, { once: true });
+        });
+    </script>
+</body>
+</html>
